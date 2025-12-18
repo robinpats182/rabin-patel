@@ -108,9 +108,9 @@ export function Hero() {
               visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <div className="relative aspect-square max-w-80 mx-auto">
-              <div className="absolute inset-0 bg-primary/20 rounded-2xl blur-3xl animate-pulse animate-float" />
-              <div className="relative rounded-2xl overflow-hidden border-2 border-primary/50 bg-card transition-all duration-500 hover:border-primary hover:scale-105 hover:shadow-2xl hover:shadow-primary/30">
+            <div className="relative aspect-square max-w-100 mx-auto">
+              <div className="absolute inset-0 bg-primary/20 rounded-2xl blur-3xl animate-pulse animate-float h-full" />
+              <div className="relative rounded-2xl overflow-hidden bg-card transition-all duration-500 hover:border-primary hover:scale-105 hover:shadow-2xl hover:shadow-primary/30 h-full">
                 <img
                   src="/professional-developer-portrait.png"
                   alt="Profile"

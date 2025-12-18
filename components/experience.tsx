@@ -7,10 +7,10 @@ import { useEffect, useRef, useState } from "react"
 const experiences = [
   {
     company: "Self Employed",
-    role: "Full Stack Developer",
-    period: "2024 - Present",
+    role: "Tech Enthusiast",
+    period: "2019 - Uncertainty",
     description:
-      "development of scalable web applications using Next.js and Node.js. Learning and implementing best practices.",
+      "Experimenting scalable web applications using modern techstacks. Learning and implementing best practices.",
     technologies: ["Next.js", "TypeScript", "SQL", "AWS", "Python"],
   },
   {
@@ -20,14 +20,6 @@ const experiences = [
     description:
       "Built and maintained multiple client projects. collaborated with developers to create pixel-perfect implementations.",
     technologies: ["Wordpress", "SCSS", "PHP", "GSAP"],
-  },
-  {
-    company: "Inithive Solutions",
-    role: "Web Developer Internship",
-    period: "2022 - 2022",
-    description:
-      "Developed responsive user interfaces and handled the backend development.",
-    technologies: ["React", "JavaScript", "CSS", "REST APIs"],
   },
 ]
 
@@ -98,7 +90,7 @@ export function Experience() {
                   />
                   <Card className="p-6 space-y-4 hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:scale-[1.02]">
                     <div className="space-y-2">
-                      <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-start justify-between gap-4 text-left">
                         <div>
                           <h3 className="font-bold text-lg">{exp.role}</h3>
                           <p className="text-primary font-medium">{exp.company}</p>
@@ -107,7 +99,7 @@ export function Experience() {
                           {exp.period}
                         </Badge>
                       </div>
-                      <p className="text-muted-foreground leading-relaxed">{exp.description}</p>
+                      <p className="text-muted-foreground leading-relaxed text-left">{exp.description}</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {exp.technologies.map((tech) => (

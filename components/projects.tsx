@@ -9,13 +9,46 @@ import ScrollFadeIn from "@/hooks/use-fade-in"
 
 const projects = [
   {
-    title: "E-Commerce WebApps",
+    title: "Document Intelligence Agent",
+    description: "Application that allows users to upload PDF documents and interact with them through natural language questions. Using advanced AI techniques, it retrieves relevant information from your documents and provides accurate, context-aware answers.",
+    image: "/AI.jpg",
+    technologies: ["Python", "streamlit", "LLM", "HuggingFace", "RAG", "Langchain"],
+    github: "https://github.com/robinpats182/Document-Intelligence-Agent-RAG",
+    demo: "https://huggingface.co/spaces/Pats182/Document-Intelligence-Agent-RAG",
+  },
+  {
+    title: "phishing-email-detection-system",
+    description: "ML-powered phishing detector with FastAPI/MongoDB backend, Next.js frontend, Docker containerization, and GitHub Actions CI/CD over Tailscale for automated deployment.",
+    image: "/spam.jpg",
+    technologies: ["Python", "Scikit-learn", "FastAPI", "Next.js 16.0 + TypeScript", "Docker Compose + BuildKit", "Pydantic"],
+    github: "https://github.com/robinpats182/Document-Intelligence-Agent-RAG",
+    demo: "https://huggingface.co/spaces/Pats182/Document-Intelligence-Agent-RAG",
+  },
+  {
+    title: "Credit_Risk_Prediction_API",
+    description: "This project predicts whether a loan applicant is likely to default, helping financial institutions make data-driven lending decisions and minimize credit risk",
+    image: "/AI.jpg",
+    technologies: ["Python", "Scikit-learn", "Logistic Regression","Google Colab"],
+    github: "https://github.com/robinpats182/Credit_Risk_Prediction_API",
+    demo: "https://github.com/robinpats182/Credit_Risk_Prediction_API",
+  },
+  {
+    title: "Lakeview Precision",
+    description:
+      "A highly animated and interactive business website",
+    image: "/website.jpg",
+    technologies: ["WordPress", "PHP", "GIT", "React", "Next.js", "Node.js", "MySQL", "AWS"],
+    github: "#",
+    demo: "https://www.lakeviewprecision.com/",
+  },
+  {
+    title: "Modern Design Wardrobes",
     description:
       "A full-stack e-commerce solution with payment integration, inventory management, and admin dashboard.",
     image: "/website.jpg",
     technologies: ["WordPress", "PHP", "GIT", "React", "Next.js", "Node.js", "MySQL", "AWS"],
     github: "#",
-    demo: "#",
+    demo: "https://moderndesignwardrobes.com.au/",
   },
   {
     title: "spam_classifier_NB",
@@ -43,10 +76,10 @@ function ProjectCard({ project, index }: { project: (typeof projects)[0]; index:
   return (
     <Card
       ref={ref}
-      className={`overflow-hidden group pt-0 hover:border-primary/50 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-3 ${
+      className={`overflow-hidden group pt-0 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-3 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       }`}
-      style={{ transitionDelay: `${index * 200}ms` }}
+      style={{ transitionDelay: `${index * 100}ms` }}
     >
       <div className="relative aspect-video overflow-hidden bg-muted">
         <img
@@ -79,17 +112,23 @@ function ProjectCard({ project, index }: { project: (typeof projects)[0]; index:
             size="sm"
             className="gap-2 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/40"
           >
+            <Link href={project.demo} className="flex items-center gap-2">
             <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
-            Live Demo
+            Live
+            </Link>
           </Button>
           <Button
             variant="outline"
             size="sm"
             className="gap-2 bg-transparent transition-all duration-300 hover:scale-105 hover:border-primary hover:text-primary"
           >
-            <Github className="h-4 w-4" />
-            <Link href={project.github} target="_blank">
+          <Link href={project.github} target="_blank" className="flex items-center">
+            <span className="inline-block h-4 w-4 mr-0.5">
+            <Github className="size-full" />
+            </span>
+            <span className="inline-block">
             Code
+            </span>
             </Link>
           </Button>
         </div>

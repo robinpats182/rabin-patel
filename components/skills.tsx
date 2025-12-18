@@ -17,23 +17,23 @@ const skills = [
   },
   {
     icon: Server,
-    name: "Node.js",
-    description: "Backend development",
+    name: "FastAPI",
+    description: "Backend",
   },
   {
     icon: Database,
     name: "Databases",
-    description: "SQL, MongoDB, Redis",
+    description: "SQL, MongoDB",
   },
   {
     icon: Brain,
     name: "Machine Learning",
-    description: "TensorFlow, PyTorch",
+    description: "PyTorch, Numpy, Pandas",
   },
   {
     icon: Cpu,
     name: "Artificial Intelligence",
-    description: "NLP, Computer Vision",
+    description: "NLP, Computer Vision, LLM",
   },
   {
     icon: Braces,
