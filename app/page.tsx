@@ -11,6 +11,7 @@ import { Footer } from "@/components/sections/footer";
 import { Nav } from "@/components/ui/nav";
 import { BackToTop } from "@/components/ui/backToTop";
 import { Aside } from "@/components/sections/aside";
+import { ChatWidget } from "@/components/chat/chat-widget";
 
 
 
@@ -31,6 +32,7 @@ export default function Page() {
         <Splitsec />
         <Opensource />
         <Contacts />
+        <ChatWidget />
         <Footer />
       </div>
     </main>
