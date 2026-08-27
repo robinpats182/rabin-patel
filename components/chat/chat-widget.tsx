@@ -12,6 +12,13 @@ type Message = {
 
 const API_URL = process.env.NEXT_PUBLIC_CHAT_API_URL;
 
+const SUGGESTED_PROMPTS = [
+  "What are Rabin's technical skills?",
+  "Tell me about his recent projects",
+  "What's his work experience?",
+  "Is he open to relocation?",
+];
+
 // ---- Typewriter: reveals text progressively into a target message ----
 function useTypewriter(
   fullText: string,
@@ -51,9 +58,11 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hi, I'm Rabin's AI assistant. Ask me about his experience, projects, or skills.",
+      content:
+        "Hi, I'm Rabin's AI assistant. I can walk you through his experience, skills, or projects — pick something below, or ask your own question.",
     },
   ]);
+  const [showSuggestions, setShowSuggestions] = useState(true);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -76,10 +85,11 @@ export function ChatWidget() {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, loading]);
 
-  const sendMessage = async () => {
-    const question = input.trim();
+  const sendMessageWithText = async (text: string) => {
+    const question = text.trim();
     if (!question || loading) return;
 
+    setShowSuggestions(false);
     setMessages((prev) => [...prev, { role: "user", content: question }]);
     setInput("");
     setLoading(true);
@@ -93,7 +103,6 @@ export function ChatWidget() {
       });
       if (!res.ok) throw new Error(`Request failed (${res.status})`);
       const data = await res.json();
-      // mark as streaming — TypingMessage will reveal it progressively
       setMessages((prev) => [...prev, { role: "assistant", content: data.answer, streaming: true }]);
     } catch {
       setError("Couldn't reach the assistant — it may be waking up, try again in a moment.");
@@ -101,6 +110,9 @@ export function ChatWidget() {
       setLoading(false);
     }
   };
+
+  const sendMessage = () => sendMessageWithText(input);
+  const sendSuggestion = (prompt: string) => sendMessageWithText(prompt);
 
   const finishStreaming = (index: number) => {
     setMessages((prev) =>
@@ -151,6 +163,21 @@ export function ChatWidget() {
                 </div>
               </div>
             ))}
+
+            {showSuggestions && messages.length === 1 && (
+              <div className="chat-suggestions">
+                {SUGGESTED_PROMPTS.map((prompt) => (
+                  <button
+                    key={prompt}
+                    className="chat-suggestion-chip"
+                    onClick={() => sendSuggestion(prompt)}
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {loading && (
               <div className="chat-row assistant">
                 <div className="chat-avatar chat-avatar-sm">
